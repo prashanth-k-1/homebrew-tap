@@ -32,4 +32,6 @@ jobs:
         run: |
           brew test prashanth-k-1/tap/sql-workbench
           sql --version
-          sql --doctor
+          # The health check also reports "no MySQL server running" (none on CI); show it, but only fail on missing libraries
+          sql --doctor | tee doctor.txt || true
+          ! sed -n '/Python libraries/,/^$/p' doctor.txt | grep -q "✗"
