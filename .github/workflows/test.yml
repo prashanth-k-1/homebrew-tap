@@ -1,0 +1,36 @@
+name: brew install
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Homebrew on the path (Linux)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+      - name: Use this checkout as the tap
+        run: |
+          brew tap-new --no-git prashanth-k-1/tap >/dev/null 2>&1 || true
+          tap="$(brew --repository)/Library/Taps/prashanth-k-1/homebrew-tap"
+          mkdir -p "$tap/Formula" && cp Formula/*.rb "$tap/Formula/"
+      - name: Install
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_FROM_API: "1"
+        run: brew install prashanth-k-1/tap/sql-workbench
+      - name: Test
+        run: |
+          brew test prashanth-k-1/tap/sql-workbench
+          sql --version
+          sql --doctor
