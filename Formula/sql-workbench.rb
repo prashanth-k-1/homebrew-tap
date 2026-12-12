@@ -3,8 +3,8 @@
 class SqlWorkbench < Formula
   desc "SQL workbench in the terminal: editor, results, ER diagrams, a SQL course and practice"
   homepage "https://github.com/prashanth-k-1/sql-workbench"
-  url "https://github.com/prashanth-k-1/sql-workbench/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "5c335e62cf279a1e54507eb1c6dc2aa19b20efd2296d12e482d3c6a7a138d7c8"
+  url "https://github.com/prashanth-k-1/sql-workbench/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "4454f79f97e99409b42fb0623ff441864a62a795885c39b28487cbf2b62cba3c"
   license "MIT"
 
   depends_on "python@3.13"
